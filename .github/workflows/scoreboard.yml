@@ -2,7 +2,7 @@ name: Update scoreboard
 
 on:
   schedule:
-    - cron: "*/30 * * * *"        # every 30 minutes (GitHub may start it a few minutes late)
+    - cron: "*/15 * * * *"        # every 30 minutes (GitHub may start it a few minutes late)
   workflow_dispatch:              # "Run workflow" button on the Actions tab
 
 permissions:
