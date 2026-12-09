@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --ink: #1c2330; --muted: #5d6675; --line: #e3e6eb;
+    --accent: #1f4e8c; --ok: #1a7f37; --ok-bg: #e6f4ea; --mid: #9a6700; --mid-bg: #fff4d6;
+    --bad: #b3261e; --bad-bg: #fde7e6; --idle: #6b7280; --idle-bg: #eef0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11151c; --card: #1a202a; --ink: #e8ebf0; --muted: #9aa3b2; --line: #2b3340;
+            --accent: #7fb0ff; --ok: #57c27a; --ok-bg: #16301f; --mid: #e0b54a; --mid-bg: #33290f;
+            --bad: #ff8a80; --bad-bg: #3a1b1a; --idle: #a0a7b4; --idle-bg: #252c37; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+  header h1 { font-size: 1.45rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 14px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: .8rem; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tools input, .tools select { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+         background: var(--card); color: var(--ink); }
+  .tools input { flex: 1 1 260px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
+          border-radius: 10px; overflow: hidden; }
+  th, td { padding: 9px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+       background: var(--bg); cursor: pointer; user-select: none; white-space: nowrap; }
+  th[aria-sort="ascending"]::after { content: " ▲"; }
+  th[aria-sort="descending"]::after { content: " ▼"; }
+  tr:last-child td { border-bottom: 0; }
+  .team { font-weight: 700; white-space: nowrap; }
+  .prob small { display: block; color: var(--muted); }
+  .members div { white-space: nowrap; }
+  .members .usn { color: var(--muted); font-size: .85em; }
+  .marks { min-width: 120px; font-variant-numeric: tabular-nums; }
+  .marks b { font-size: 1.05rem; }
+  .bar { height: 6px; border-radius: 3px; background: var(--idle-bg); margin-top: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+  .s-ok { color: var(--ok); background: var(--ok-bg); }
+  .s-mid { color: var(--mid); background: var(--mid-bg); }
+  .s-bad { color: var(--bad); background: var(--bad-bg); }
+  .s-idle { color: var(--idle); background: var(--idle-bg); }
+  .when { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .empty { text-align: center; color: var(--muted); padding: 28px; }
+  footer { margin-top: 14px; color: var(--muted); font-size: .8rem; }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    table, thead, tbody, tr, td { display: block; }
+    thead { display: none; }
+    table { border: 0; background: none; }
+    tr { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px;
+         padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+    td { border: 0; padding: 0; }
+    td.team { grid-column: 1; font-size: 1.05rem; }
+    td.marks { grid-column: 2; grid-row: 1 / span 2; text-align: right; min-width: 92px; }
+    td.prob, td.members, td.status, td.when { grid-column: 1 / -1; }
+    .members div { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <p id="sub"></p>
+  </header>
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><b id="n-teams">–</b><span>Teams</span></div>
+    <div class="stat"><b id="n-graded">–</b><span>Graded</span></div>
+    <div class="stat"><b id="n-avg">–</b><span>Class average / 120</span></div>
+    <div class="stat"><b id="n-full">–</b><span>Full marks</span></div>
+  </section>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search team, problem, name or USN…" aria-label="Search">
+    <select id="filter" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option value="s-ok">All checks passed</option>
+      <option value="s-mid">Some checks failing</option>
+      <option value="s-bad">Does not compile / problem</option>
+      <option value="s-idle">Not graded / no submission</option>
+    </select>
+  </div>
+  <table>
+    <thead><tr>
+      <th data-key="team">Team</th><th data-key="problem">Problem</th><th data-key="members">Members</th>
+      <th data-key="score">Marks</th><th data-key="status">Status</th><th data-key="submitted">Latest submission</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <footer id="foot"></footer>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when = iso => iso ? new Date(iso).toLocaleString("en-IN",
+  {day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata"}) : "–";
+const statusClass = s => s.startsWith("✅") ? "s-ok" : s.startsWith("🟡") ? "s-mid"
+  : (s.startsWith("❌") || s.startsWith("⚠") || s.startsWith("⏱")) ? "s-bad" : "s-idle";
+const teamNo = t => parseInt(String(t).replace(/\D/g, ""), 10) || 0;
+let sortKey = "team", sortDir = 1;
+
+function render() {
+  const q = $("q").value.trim().toLowerCase(), f = $("filter").value;
+  let rows = DATA.rows.filter(r => {
+    const hay = [r.team, r.problem, r.title, ...r.members].join(" ").toLowerCase();
+    return (!q || hay.includes(q)) && (!f || statusClass(r.status) === f);
+  });
+  const val = r => sortKey === "team" ? teamNo(r.team) : sortKey === "problem" ? r.problem + teamNo(r.team) / 1000
+    : sortKey === "score" ? (r.score ?? -1) : sortKey === "submitted" ? (r.submitted || "")
+    : sortKey === "members" ? (r.members[0] || "") : r.status;
+  rows.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : teamNo(a.team) - teamNo(b.team)) * sortDir; });
+  document.querySelectorAll("th").forEach(th =>
+    th.setAttribute("aria-sort", th.dataset.key === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none"));
+  $("rows").innerHTML = rows.length ? rows.map(r => {
+    const pct = r.score == null ? 0 : Math.max(0, Math.min(100, 100 * r.score / r.max));
+    const people = r.members.length ? r.members.map(m => {
+      const k = m.lastIndexOf(" (");
+      return k > 0 ? `<div>${esc(m.slice(0, k))} <span class="usn">${esc(m.slice(k + 1))}</span></div>` : `<div>${esc(m)}</div>`;
+    }).join("") : "–";
+    return `<tr>
+      <td class="team">${esc(r.team)}</td>
+      <td class="prob">${esc(r.problem)}<small>${esc(r.title)}</small></td>
+      <td class="members">${people}</td>
+      <td class="marks">${r.score == null ? "–" : `<b>${r.score}</b> / ${r.max}`}<div class="bar"><i style="width:${pct}%"></i></div></td>
+      <td class="status"><span class="pill ${statusClass(r.status)}">${esc(r.status.replace(/^[^\p{L}\p{N}]+/u, ""))}</span></td>
+      <td class="when">${when(r.submitted)}</td></tr>`;
+  }).join("") : `<tr><td class="empty" colspan="6">${DATA.rows.length ? `No team matches “${esc(q)}”.` : "Scores will appear here after the first update."}</td></tr>`;
+}
+
+$("title").textContent = DATA.title;
+document.title = DATA.title;
+$("sub").textContent = `${DATA.institution} · Marks out of 120 from the autograder's latest grading of each team's latest push. Final marks are decided at the deadline.`;
+$("n-teams").textContent = DATA.teams;
+$("n-graded").textContent = DATA.graded;
+$("n-avg").textContent = DATA.average ?? "–";
+$("n-full").textContent = DATA.full;
+$("foot").textContent = `Last updated ${DATA.updated ? when(DATA.updated) : "–"} IST · refreshed automatically about every 30 minutes.`;
+$("q").addEventListener("input", render);
+$("filter").addEventListener("change", render);
+document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.key;
+  sortDir = k === sortKey ? -sortDir : (k === "score" || k === "submitted" ? -1 : 1);
+  sortKey = k;
+  render();
+}));
+render();
+</script>
+</body>
+</html>

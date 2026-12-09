@@ -1,0 +1,37 @@
+name: Update scoreboard
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"        # every 30 minutes (GitHub may start it a few minutes late)
+  workflow_dispatch:              # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write                 # to commit index.html and scores.json in this repository
+
+concurrency:
+  group: scoreboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the scoreboard from the team repositories
+        env:
+          GH_TOKEN: ${{ secrets.SCOREBOARD_TOKEN }}
+        run: python scoreboard/build_site.py
+
+      - name: Publish if the scores changed
+        run: |
+          git add index.html scores.json
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git config user.name "scoreboard-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update scoreboard"
+            git push
+          fi
