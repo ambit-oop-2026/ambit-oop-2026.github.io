@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-10T15:41+05:30",
+ "updated": "2026-12-10T15:56+05:30",
  "teams": 84,
  "graded": 84,
- "average": 48.8,
- "full": 26,
+ "average": 50.2,
+ "full": 27,
  "rows": [
   {
    "team": "T01",
@@ -204,9 +204,9 @@
     "Pratidnya Shinde (26CS435)",
     "Shreya Patil (26CS445)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
