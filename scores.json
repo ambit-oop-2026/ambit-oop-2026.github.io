@@ -1,10 +1,10 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-10T20:11+05:30",
+ "updated": "2026-12-10T21:11+05:30",
  "teams": 84,
  "graded": 84,
- "average": 53.7,
+ "average": 54.7,
  "full": 31,
  "rows": [
   {
@@ -745,7 +745,7 @@
     "Divya Mahendrakar (2HB25CS026)",
     "Meghana Patil (2HB25CS044)"
    ],
-   "score": 0.0,
+   "score": 78.6,
    "max": 120.0,
    "status": "🟡 Some checks failing",
    "submitted": null
