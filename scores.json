@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-10T21:11+05:30",
+ "updated": "2026-12-10T22:41+05:30",
  "teams": 84,
  "graded": 84,
- "average": 54.7,
- "full": 31,
+ "average": 56.3,
+ "full": 32,
  "rows": [
   {
    "team": "T01",
@@ -43,7 +43,7 @@
     "Veena Kammar (2HB25CS132)",
     "Veena Madiwalar (2HB25CS131)"
    ],
-   "score": 59.2,
+   "score": 73.9,
    "max": 120.0,
    "status": "🟡 Some checks failing",
    "submitted": null
@@ -514,9 +514,9 @@
     "VINAYAK KONNURI (2HB25CS134)",
     "RAMACHANDRA HUNKARIPATIL (2HB25CS078)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
