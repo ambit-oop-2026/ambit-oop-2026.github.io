@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-10T15:26+05:30",
+ "updated": "2026-12-10T15:41+05:30",
  "teams": 84,
  "graded": 84,
- "average": 47.4,
- "full": 25,
+ "average": 48.8,
+ "full": 26,
  "rows": [
   {
    "team": "T01",
@@ -382,9 +382,9 @@
     "Alok Raddi (26CS406)",
     "Siddik Ravat (26CS447)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
@@ -545,7 +545,7 @@
    "score": 120.0,
    "max": 120.0,
    "status": "✅ All checks passed",
-   "submitted": "2026-12-09T21:27:26+05:30"
+   "submitted": "2026-12-09T20:18:43+05:30"
   },
   {
    "team": "T44",
