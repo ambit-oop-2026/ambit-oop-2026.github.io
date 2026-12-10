@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-10T18:41+05:30",
+ "updated": "2026-12-10T18:56+05:30",
  "teams": 84,
  "graded": 84,
- "average": 50.9,
- "full": 29,
+ "average": 52.3,
+ "full": 30,
  "rows": [
   {
    "team": "T01",
@@ -790,7 +790,7 @@
    "score": 120.0,
    "max": 120.0,
    "status": "✅ All checks passed",
-   "submitted": null
+   "submitted": "2026-12-10T16:22:12+05:30"
   },
   {
    "team": "T63",
@@ -815,9 +815,9 @@
     "Aditya talli (2HB25CS004)",
     "Mahammadaamir Jamadar (2HB25CS038)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
