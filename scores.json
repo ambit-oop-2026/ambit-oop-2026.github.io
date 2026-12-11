@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-11T09:41+05:30",
+ "updated": "2026-12-11T10:26+05:30",
  "teams": 84,
  "graded": 84,
- "average": 56.8,
- "full": 33,
+ "average": 58.2,
+ "full": 34,
  "rows": [
   {
    "team": "T01",
@@ -690,9 +690,9 @@
     "Prathamesh p patil (26CS433)",
     "Tushar Dhekule (26CS454)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
