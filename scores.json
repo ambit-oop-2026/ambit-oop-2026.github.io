@@ -1,10 +1,10 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-11T14:26+05:30",
+ "updated": "2026-12-11T15:11+05:30",
  "teams": 84,
  "graded": 84,
- "average": 58.2,
+ "average": 59.1,
  "full": 35,
  "rows": [
   {
@@ -1141,7 +1141,7 @@
     "Mayur Wali (26CS422)",
     "Aditya P. Kambale (26CS402)"
    ],
-   "score": 0.0,
+   "score": 72.8,
    "max": 120.0,
    "status": "🟡 Some checks failing",
    "submitted": null
