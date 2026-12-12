@@ -1,7 +1,7 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-12T10:41+05:30",
+ "updated": "2026-12-12T11:11+05:30",
  "teams": 84,
  "graded": 84,
  "average": 62.5,
@@ -1144,7 +1144,7 @@
    "score": 118.7,
    "max": 120.0,
    "status": "🟡 Some checks failing",
-   "submitted": "2026-12-11T15:44:03+05:30"
+   "submitted": "2026-12-11T15:48:38+05:30"
   }
  ]
 }
