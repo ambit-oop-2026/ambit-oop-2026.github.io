@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-13T02:41+05:30",
+ "updated": "2026-12-13T03:11+05:30",
  "teams": 84,
  "graded": 84,
- "average": 73.9,
- "full": 44,
+ "average": 75.3,
+ "full": 45,
  "rows": [
   {
    "team": "T01",
@@ -70,9 +70,9 @@
     "Salika Peerkhan (2HB25AI035)",
     "Swara patil (2HB25AI051)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
