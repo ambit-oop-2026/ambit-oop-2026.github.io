@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-14T20:11+05:30",
+ "updated": "2026-12-14T20:26+05:30",
  "teams": 84,
  "graded": 84,
- "average": 101.0,
- "full": 61,
+ "average": 103.9,
+ "full": 63,
  "rows": [
   {
    "team": "T01",
@@ -82,9 +82,9 @@
     "Kartik Ashok Potdar (26CS418)",
     "Laksh Davale (26CS419)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
@@ -448,9 +448,9 @@
     "irbaaz Makandar (26AI401)",
     "Ketan patil (26AI404)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
