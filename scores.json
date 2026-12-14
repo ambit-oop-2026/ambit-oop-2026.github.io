@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-13T10:56+05:30",
+ "updated": "2026-12-14T09:44+05:30",
  "teams": 84,
  "graded": 84,
- "average": 75.3,
- "full": 45,
+ "average": 78.2,
+ "full": 47,
  "rows": [
   {
    "team": "T01",
@@ -73,7 +73,7 @@
    "score": 120.0,
    "max": 120.0,
    "status": "✅ All checks passed",
-   "submitted": null
+   "submitted": "2026-12-13T02:55:04+05:30"
   },
   {
    "team": "T07",
@@ -330,7 +330,7 @@
    "score": 0.0,
    "max": 120.0,
    "status": "🟡 Some checks failing",
-   "submitted": null
+   "submitted": "2026-12-13T15:07:09+05:30"
   },
   {
    "team": "T28",
@@ -371,7 +371,7 @@
    "score": 120.0,
    "max": 120.0,
    "status": "✅ All checks passed",
-   "submitted": null
+   "submitted": "2026-12-12T12:28:35+05:30"
   },
   {
    "team": "T31",
@@ -420,7 +420,8 @@
    "title": "Tour Package",
    "members": [
     "Apoorva Hugar (2HB25AI009)",
-    "Chavan Gunjan Onkar (2HB25AI013)"
+    "Chavan Gunjan Onkar (2HB25AI013)",
+    "Vaishnavi Hubli (26AI402)"
    ],
    "score": 0.0,
    "max": 120.0,
@@ -762,7 +763,7 @@
    "score": 118.7,
    "max": 120.0,
    "status": "🟡 Some checks failing",
-   "submitted": "2026-12-12T14:46:26+05:30"
+   "submitted": "2026-12-12T14:13:48+05:30"
   },
   {
    "team": "T61",
@@ -873,7 +874,7 @@
    "score": 0.0,
    "max": 120.0,
    "status": "🟡 Some checks failing",
-   "submitted": null
+   "submitted": "2026-12-14T00:48:09+05:30"
   },
   {
    "team": "T70",
@@ -964,9 +965,9 @@
     "Dhanashri Shankar Patil (26CS468)",
     "Saniya Vinod Astekar (26CS440)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
@@ -1019,9 +1020,9 @@
     "Danesh Hanji (2HB25CS023)",
     "Adarsh Anand Nirwani (2HB25CS003)"
    ],
-   "score": 0.0,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
@@ -1089,7 +1090,7 @@
    "score": 120.0,
    "max": 120.0,
    "status": "✅ All checks passed",
-   "submitted": "2026-12-02T11:30:19+05:30"
+   "submitted": "2026-12-12T20:34:30+05:30"
   },
   {
    "team": "T86",
@@ -1144,7 +1145,7 @@
    "score": 118.7,
    "max": 120.0,
    "status": "🟡 Some checks failing",
-   "submitted": "2026-12-11T15:48:38+05:30"
+   "submitted": "2026-12-11T15:41:24+05:30"
   }
  ]
 }
