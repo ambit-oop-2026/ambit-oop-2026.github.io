@@ -1,10 +1,10 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-14T15:41+05:30",
+ "updated": "2026-12-14T15:56+05:30",
  "teams": 84,
  "graded": 84,
- "average": 93.3,
+ "average": 93.4,
  "full": 55,
  "rows": [
   {
@@ -127,7 +127,7 @@
    "score": 116.0,
    "max": 120.0,
    "status": "🟡 Some checks failing",
-   "submitted": null
+   "submitted": "2026-12-12T11:29:34+05:30"
   },
   {
    "team": "T13",
@@ -1006,7 +1006,7 @@
     "Laxmi Maruti Dhavale (2HB25CS037)",
     "Parvati Irappa Kallur (2HB25CS063)"
    ],
-   "score": 114.7,
+   "score": 117.3,
    "max": 120.0,
    "status": "🟡 Some checks failing",
    "submitted": null
