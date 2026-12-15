@@ -1,11 +1,11 @@
 {
  "title": "OOP with Java (1BCS302) – Micro-project Scoreboard",
  "institution": "AMBIT, Belagavi",
- "updated": "2026-12-15T09:27+05:30",
+ "updated": "2026-12-15T09:56+05:30",
  "teams": 84,
  "graded": 84,
  "average": 106.8,
- "full": 66,
+ "full": 67,
  "rows": [
   {
    "team": "T01",
@@ -1103,7 +1103,7 @@
    "score": 118.7,
    "max": 120.0,
    "status": "🟡 Some checks failing",
-   "submitted": null
+   "submitted": "2026-12-14T14:03:31+05:30"
   },
   {
    "team": "T87",
@@ -1128,9 +1128,9 @@
     "Amruta Hosur (2HB25AI005)",
     "Yamuna Dodamani (2HB25AI059)"
    ],
-   "score": 118.7,
+   "score": 120.0,
    "max": 120.0,
-   "status": "🟡 Some checks failing",
+   "status": "✅ All checks passed",
    "submitted": null
   },
   {
